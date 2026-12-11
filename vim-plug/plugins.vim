@@ -32,6 +32,9 @@ call plug#begin('~/.config/nvim/autoload/plugged')
     " Clang-Format
     Plug 'rhysd/vim-clang-format'
 
+    " LSP Config
+    Plug 'neovim/nvim-lspconfig'
+
 call plug#end()
 
 
