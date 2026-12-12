@@ -2,6 +2,8 @@
 "let g:mapleader = "\<Space>"
 
 syntax enable                           " Enables syntax highlighing
+" Treesitter highlighting when a parser is available (replaces vim-polyglot)
+autocmd FileType * lua pcall(vim.treesitter.start)
 "set hlsearch                            " highlight search results
 "set hidden                              " Required to keep multiple buffers open multiple buffers
 set nowrap                              " Display long lines as just one line

@@ -19,3 +19,7 @@ set showtabline=4
 
 " We don't need to see things like -- INSERT -- anymore
 set noshowmode
+
+" No LSP servers are configured; the nvimlsp extension calls the deprecated
+" vim.lsp.buf_get_clients() on every statusline refresh
+let g:airline#extensions#nvimlsp#enabled = 0
