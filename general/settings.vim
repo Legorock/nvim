@@ -2,8 +2,22 @@
 "let g:mapleader = "\<Space>"
 
 syntax enable                           " Enables syntax highlighing
-" Treesitter highlighting when a parser is available (replaces vim-polyglot)
-autocmd FileType * lua pcall(vim.treesitter.start)
+" Treesitter highlighting when a parser AND a highlights query are available
+" (replaces vim-polyglot); otherwise classic syntax highlighting applies.
+" Arch ships the treesitter queries outside the nvim runtime, so add them to rtp
+set runtimepath^=/usr/share/tree-sitter
+lua vim.treesitter.language.register('bash', 'sh')
+lua << EOF
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = '*',
+  callback = function()
+    local lang = vim.treesitter.language.get_lang(vim.bo.filetype) or vim.bo.filetype
+    if vim.treesitter.query.get(lang, 'highlights') then
+      pcall(vim.treesitter.start)
+    end
+  end,
+})
+EOF
 "set hlsearch                            " highlight search results
 "set hidden                              " Required to keep multiple buffers open multiple buffers
 set nowrap                              " Display long lines as just one line

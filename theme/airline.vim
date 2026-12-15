@@ -14,6 +14,26 @@ let g:airline_right_sep = ''
 " Switch to your current theme
 let g:airline_theme = 'onedark'
 
+" No colorscheme is loaded, so link treesitter @capture groups to the
+" classic groups (which have built-in colors). Covers all parser languages
+" at once; sub-groups like @keyword.function fall back to @keyword
+hi def link @comment Comment
+hi def link @string String
+hi def link @character Character
+hi def link @number Number
+hi def link @boolean Boolean
+hi def link @constant Constant
+hi def link @function Function
+hi def link @type Type
+hi def link @keyword Keyword
+hi def link @operator Operator
+hi def link @punctuation Delimiter
+hi def link @constructor Special
+hi def link @tag Special
+hi def link @markup.heading Title
+hi def link @markup.link Underlined
+hi def link @markup.raw Comment
+
 " Always show tabs
 set showtabline=4
 
