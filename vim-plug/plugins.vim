@@ -32,8 +32,20 @@ call plug#begin('~/.config/nvim/autoload/plugged')
     " LSP Config
     Plug 'neovim/nvim-lspconfig'
 
+    " Treesitter parsers + highlight queries.
+    " After adding: run :PlugInstall once, then :TSInstall verilog (needs tree-sitter-cli)
+    Plug 'nvim-treesitter/nvim-treesitter', { 'branch': 'main' }
+
 call plug#end()
 
+" Verilog/SystemVerilog language server (verible-bin provides verible-verilog-ls).
+" Native Nvim 0.11+ mechanism: reads lsp/verible.lua shipped by nvim-lspconfig
+lua vim.lsp.enable('verible')
+
+" Keep LSP navigation (go-to-definition etc.) but hide lint diagnostics:
+" no W gutter signs, no underlines, no virtual text. Applies to all LSP clients.
+" Diagnostics are still recorded (:LspInfo shows them) - delete this line to re-show.
+lua vim.diagnostic.config({ signs = false, underline = false, virtual_text = false })
 
 " Clang-Format Options
 let g:clang_format#detect_style_file = 1     " automatically detect .clang-format

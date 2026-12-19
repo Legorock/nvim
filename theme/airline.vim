@@ -34,6 +34,14 @@ hi def link @markup.heading Title
 hi def link @markup.link Underlined
 hi def link @markup.raw Comment
 
+" Captures the systemverilog query uses that the block above does not cover
+" (labels, module names, attributes); @variable itself stays plain by convention
+hi def link @label Label
+hi def link @module Structure
+hi def link @property Identifier
+hi def link @attribute PreProc
+hi def link @variable.builtin Special
+
 " Always show tabs
 set showtabline=4
 
