@@ -41,6 +41,12 @@ hi def link @module Structure
 hi def link @property Identifier
 hi def link @attribute PreProc
 hi def link @variable.builtin Special
+hi def link @variable.parameter Constant
+hi def link @variable.member Identifier
+
+" Per-language override: color SV signal names only. Treesitter resolves
+" @variable.systemverilog before the global @variable, so python is unaffected
+hi def link @variable.systemverilog Identifier
 
 " Always show tabs
 set showtabline=4
@@ -48,6 +54,6 @@ set showtabline=4
 " We don't need to see things like -- INSERT -- anymore
 set noshowmode
 
-" No LSP servers are configured; the nvimlsp extension calls the deprecated
-" vim.lsp.buf_get_clients() on every statusline refresh
+" The nvimlsp extension calls the deprecated vim.lsp.buf_get_clients() on every
+" statusline refresh; keep it disabled (verible diagnostics remain visible in :LspInfo)
 let g:airline#extensions#nvimlsp#enabled = 0

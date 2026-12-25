@@ -33,7 +33,7 @@ call plug#begin('~/.config/nvim/autoload/plugged')
     Plug 'neovim/nvim-lspconfig'
 
     " Treesitter parsers + highlight queries.
-    " After adding: run :PlugInstall once, then :TSInstall verilog (needs tree-sitter-cli)
+    " After adding: run :PlugInstall once, then :TSInstall systemverilog (needs tree-sitter-cli)
     Plug 'nvim-treesitter/nvim-treesitter', { 'branch': 'main' }
 
 call plug#end()
